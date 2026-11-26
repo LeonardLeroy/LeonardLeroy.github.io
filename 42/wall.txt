@@ -1,0 +1,700 @@
+#pragma once
+#include "ecs/Registry.hpp"
+#include "core/AppState.hpp"
+#include "core/FrameContext.hpp"
+#include "core/SystemPipeline.hpp"
+#include "hud/HudBuilder.hpp"
+#include "hud/DebugConsole.hpp"
+#include "hud/EndScreenOverlay.hpp"
+#include "hud/TeamHudPanel.hpp"
+#include "hud/overlays/ConnectionOverlay.hpp"
+#include "hud/overlays/LeaderboardOverlay.hpp"
+#include "hud/overlays/ScoreboardOverlay.hpp"
+#include "hud/overlays/PlayerInfoOverlay.hpp"
+#include "hud/overlays/TileInfoOverlay.hpp"
+#include "hud/overlays/TournamentOverlay.hpp"
+#include "renderer/RaylibRenderer.hpp"
+#include "input/Gamepad.hpp"
+#include "textures/TextureHandler.hpp"
+#include "audio/SoundHandler.hpp"
+#include "systems/InputSystem.hpp"
+#include "systems/Render2DSystem.hpp"
+#include "systems/Camera3DSystem.hpp"
+#include "systems/TournamentDirector.hpp"
+#include "systems/SkySystem.hpp"
+#include "systems/CloudSystem.hpp"
+#include "systems/CubeRenderSystem.hpp"
+#include "systems/BillboardSystem.hpp"
+#include "systems/End3DSystem.hpp"
+#include "systems/PlayerLabelSystem.hpp"
+#include "systems/NetworkSystem.hpp"
+#include "systems/WorldSyncSystem.hpp"
+#include "systems/AnimationSystem.hpp"
+#include "systems/LevitateSystem.hpp"
+#include "systems/ParticleSystem.hpp"
+#include "systems/HudSystem.hpp"
+#include "systems/ReplaySystem.hpp"
+#include "menu/PauseMenu.hpp"
+#include "menu/PauseController.hpp"
+#include "menu/Pause2DOverlay.hpp"
+#include "world/MapBuilder.hpp"
+#include "world/ThemeData.hpp"
+#include "world/BehaviourRegistry.hpp"
+#include "settings/Settings.hpp"
+#include "cli/LaunchConfig.hpp"
+#include "cli/ArgParser.hpp"
+#include "cli/LaunchConfig.hpp"
+#include <cstdint>
+#include <functional>
+#include <memory>
+#include <string>
+#include <random>
+#include <cstdlib>
+#include <iostream>
+#include <utility>
+#include <vector>
+// 900 cubes -- DEFAULT
+#define DEFAULT_MAP_WIDTH 30
+#define DEFAULT_MAP_HEIGHT 30
+// 10 000 cubes
+// #define DEFAULT_MAP_WIDTH 100
+// #define DEFAULT_MAP_HEIGHT 100
+// 25 000 cubes
+// #define DEFAULT_MAP_WIDTH 200
+// #define DEFAULT_MAP_HEIGHT 125
+#pragma once
+#include "renderer/IRenderer.hpp"
+#include "textures/TextureHandle.hpp"
+#include <filesystem>
+#include <string>
+#include <unordered_map>
+#define DEFAULT_THEME "doom"
+class TextureHandler
+{
+    public:
+        explicit TextureHandler(IRenderer &renderer);
+        TextureHandle get(const std::string &name);
+        bool isLoaded(const std::string &name) const;
+        std::string resolvePath(const std::string &name) const { return resolve(name); }
+        void setTheme(const std::string &folder);
+        const std::string &theme() const { return _theme; }
+        // Frees every cached GPU texture and empties the cache. Handles handed
+        // out earlier become stale, so callers must rebuild whatever held them
+        // (the 3D map is rebuilt via MapGen::reloadMap when returning to 3D).
+        void unloadAll();
+    private:
+        std::string resolve(const std::string &name) const;
+        IRenderer &_renderer;
+        std::string _theme;
+        std::unordered_map<std::string, TextureHandle> _cache;
+};
+#include "hud/overlays/TileInfoOverlay.hpp"
+bool TileInfoOverlay::focusedTile(const GameState &game, const AppState &state,
+                                  TileSummary &out)
+{
+    if (!state.isTileLocked())
+        return false;
+    out.x = state.tileLockX();
+    out.y = state.tileLockY();
+    if (out.x < 0 || out.y < 0 || out.x >= game.width || out.y >= game.height ||
+        game.tiles.empty())
+        return false;
+    out.tile = &game.tiles[static_cast<std::size_t>(out.y) * game.width + out.x];
+    for (int q : out.tile->quantities)
+        out.totalResources += q;
+    for (const auto &[id, p] : game.players)
+        if (p.x == out.x && p.y == out.y)
+            out.playerIds.push_back(id);
+    std::sort(out.playerIds.begin(), out.playerIds.end());
+    for (const auto &[id, egg] : game.eggs)
+        if (egg.x == out.x && egg.y == out.y)
+            out.eggs++;
+    return true;
+}
+float TileInfoOverlay::field(IRenderer &renderer, float x, float y,
+                             const std::string &label,
+                             const std::string &value) const
+{
+    renderer.drawText(label, static_cast<int>(x), static_cast<int>(y),
+                      PLAYER_INFO_ROW_SIZE, PLAYER_INFO_DIM);
+    const int w = renderer.measureText(value, PLAYER_INFO_ROW_SIZE);
+    const float right = x + PLAYER_INFO_WIDTH - PLAYER_INFO_PAD * 2 - w;
+    renderer.drawText(value, static_cast<int>(right), static_cast<int>(y),
+                      PLAYER_INFO_ROW_SIZE, PLAYER_INFO_TEXT);
+    return y + PLAYER_INFO_ROW_STRIDE;
+}
+void TileInfoOverlay::drawPlayers(IRenderer &renderer, const std::vector<int> &ids,
+                                  float x, float &y, float width) const
+{
+    renderer.drawText(format("PLAYERS HERE (%d)", static_cast<int>(ids.size())),
+                      static_cast<int>(x), static_cast<int>(y),
+                      PLAYER_INFO_HEADER_SIZE, PLAYER_INFO_ACCENT);
+    y += PLAYER_INFO_ROW_STRIDE;
+    if (ids.empty())
+    {
+        renderer.drawText("none", static_cast<int>(x), static_cast<int>(y),
+                          PLAYER_INFO_ROW_SIZE, PLAYER_INFO_DIM);
+        y += PLAYER_INFO_ROW_STRIDE;
+        return;
+    }
+    std::string line;
+    for (std::size_t i = 0; i < ids.size(); i++)
+    {
+        const std::string token = (line.empty() ? "" : ", ") + format("#%d", ids[i]);
+        if (!line.empty() &&
+            renderer.measureText(line + token, PLAYER_INFO_ROW_SIZE) > width)
+        {
+            renderer.drawText(line, static_cast<int>(x), static_cast<int>(y),
+                              PLAYER_INFO_ROW_SIZE, PLAYER_INFO_TEXT);
+            y += PLAYER_INFO_ROW_STRIDE;
+            line = format("#%d", ids[i]);
+        }
+        else
+        {
+            line += token;
+        }
+    }
+/*
+** EPITECH PROJECT, 2024
+** temp_setting_up
+** File description:
+** add_node.c
+*/
+#include <stdio.h>
+#include <stdlib.h>
+#include "help_fc.h"
+/**
+ * @brief Adds a new node with the given value at the end of a linked list.
+ *
+ * @param begin Pointer to the first node of the linked list.
+ * @param value Pointer to the data to be stored in the new node.
+ * @return 0 on success.
+ */
+int *add_node(linked_list_t *begin, void *value)
+{
+    linked_list_t *link = begin;
+    linked_list_t *add;
+    if (begin->data == NULL && begin->next == NULL) {
+        begin->data = value;
+        begin->next = NULL;
+        return 0;
+    }
+    for (; link->next != NULL; link = link->next) {
+    }
+    add = malloc(sizeof(linked_list_t));
+    add->data = value;
+    add->next = NULL;
+    link->next = add;
+    return 0;
+}
+/*
+** EPITECH PROJECT, 2025
+** 42sh
+** File description:
+** execute_tree.c
+*/
+#include "header.h"
+static int process_command(tree_t *tree)
+{
+    char *temp = NULL;
+    char *processed_command = NULL;
+    if (is_all_spaces(tree->command))
+        return NOERROR;
+    temp = handle_inhibitions(tree->command);
+    if (temp == NULL)
+        return ERROR;
+    processed_command = handle_backticks(temp);
+    if (processed_command == NULL) {
+        free(temp);
+        return ERROR;
+    }
+    if (tree->command_allocated)
+        free(tree->command);
+    tree->command = strdup(processed_command);
+    tree->command_allocated = 1;
+    free(temp);
+    free(processed_command);
+    return NOERROR;
+}
+int execute_tree(tree_t *tree, int *result, global_t *global)
+{
+    int res;
+    res = process_command(tree);
+    if (res == ERROR)
+        return ERROR;
+    res = handle_command(tree, result, global);
+    return res;
+}
+/*
+** EPITECH PROJECT, 2025
+** 42sh
+** File description:
+** backticks.c
+*/
+#include "header.h"
+static char *get_command_output(char *cmd)
+{
+    FILE *fp;
+    char *result = malloc(4096);
+    if (!result)
+        return NULL;
+    result[0] = '\0';
+    fp = popen(cmd, "r");
+    if (fp == NULL)
+        return NULL;
+    if (fread(result, 1, 4095, fp) <= 0)
+        return NULL;
+    pclose(fp);
+    return result;
+}
+static char *extract_and_execute_command(const char *start, const char *end)
+{
+    size_t cmd_len = end - start - 1;
+    char *cmd = my_strndup(start + 1, cmd_len);
+    char *output = get_command_output(cmd);
+    free(cmd);
+    return output;
+}
+static char *find_and_process_backticks(const char *input, char **start,
+    char **end, char **output)
+{
+    if (!input)
+        return NULL;
+    *start = strchr(input, '`');
+    if (!*start)
+        return my_strdup(input);
+    *end = strchr(*start + 1, '`');
+    if (!*end)
+        return my_strdup(input);
+    *output = extract_and_execute_command(*start, *end);
+    if (!*output)
+        return NULL;
+    return NULL;
+}
+char *handle_backticks(char *input)
+{
+    char *start = NULL;
+    char *end = NULL;
+    char *output = NULL;
+    char *new = NULL;
+    size_t new_size = 0;
+    new = find_and_process_backticks(input, &start, &end, &output);
+    if (new != NULL)
+        return new;
+    new_size = my_strlen(input) - (end - start + 1) + my_strlen(output) + 1;
+    new = malloc(new_size);
+    if (!new)
+        return NULL;
+    my_strncpy(new, input, start - input);
+    new[start - input] = '\0';
+    my_strcat(new, output);
+    my_strcat(new, end + 1);
+    free(output);
+    return new;
+}
+/*
+** EPITECH PROJECT, 2025
+** wolf3d
+** File description:
+** init_cameras.c
+*/
+#include "wolf3d.h"
+static void init_cam_game(sfml_t *sfml, sfVector2u window_size)
+{
+    sfml->game->cameras->camGame = sfView_create();
+    sfView_setSize(sfml->game->cameras->camGame,
+        (sfVector2f){window_size.x, window_size.y});
+    sfView_setCenter(sfml->game->cameras->camGame,
+        (sfVector2f){window_size.x / 2,
+            (window_size.y / 2) +
+            sfSprite_getScale(sfml->game->hud->stbar).y + PLAYER_HEIGHT});
+}
+static void init_cam_hud(sfml_t *sfml, sfVector2u window_size)
+{
+    sfml->game->cameras->camHUD = sfView_create();
+    sfView_setSize(sfml->game->cameras->camHUD,
+        (sfVector2f){window_size.x, window_size.y});
+    sfView_setCenter(sfml->game->cameras->camHUD,
+        (sfVector2f){window_size.x / 2, window_size.y / 2});
+}
+static void init_cam_menu(sfml_t *sfml, sfVector2u window_size)
+{
+    sfml->game->cameras->camMenu = sfView_create();
+    sfView_setSize(sfml->game->cameras->camMenu,
+        (sfVector2f){window_size.x, window_size.y});
+    sfView_setCenter(sfml->game->cameras->camMenu,
+        (sfVector2f){window_size.x / 2, window_size.y / 2});
+}
+void init_cameras(sfml_t *sfml)
+{
+    sfVector2u window_size = sfRenderWindow_getSize(sfml->window);
+    sfml->game->cameras = salloc(sizeof(cameras_t));
+    init_cam_game(sfml, window_size);
+    init_cam_hud(sfml, window_size);
+    init_cam_menu(sfml, window_size);
+}
+/*
+** EPITECH PROJECT, 2024
+** G-ING-210-LYN-2-1-wolf3d-evan.lafolie
+** File description:
+** init_saves.c
+*/
+#include "wolf3d.h"
+static void init_char_sprites(saves_t *saves)
+{
+    const char *char_names[] = {
+        "options/load_0", "options/load_1", "options/load_2", "options/load_3",
+        "options/load_4", "options/load_5", "options/load_6", "options/load_7",
+        "options/load_8", "options/load_9", "options/load_-", "options/load__"
+    };
+    for (int i = 0; i < 12; i++) {
+        saves->char_sprites[i] = salloc(sizeof(char_sprite_t));
+        if (!saves->char_sprites[i])
+            continue;
+        saves->char_sprites[i]->texture = sfTexture_createFromFile(
+            image(char_names[i]), NULL);
+        if (!saves->char_sprites[i]->texture)
+            continue;
+        saves->char_sprites[i]->sprite = sfSprite_create();
+        if (saves->char_sprites[i]->sprite) {
+            sfSprite_setTexture(saves->char_sprites[i]->sprite,
+                saves->char_sprites[i]->texture, sfTrue);
+        }
+    }
+}
+static void init_arrow(menu_button_t *arrow, float scale_x, float scale_y)
+{
+    arrow->texture = sfTexture_createFromFile(image("options/m_arrow"), NULL);
+    if (arrow->texture) {
+        arrow->sprite = sfSprite_create();
+        if (arrow->sprite) {
+            sfSprite_setTexture(arrow->sprite, arrow->texture, sfTrue);
+            sfSprite_setScale(arrow->sprite, (sfVector2f){scale_x * 3.0f,
+                scale_y * 3.0f});
+        }
+    }
+}
+static void init_navigation_arrows(sfml_t *sfml, saves_t *saves)
+{
+    float scale = get_scale_factor(sfml);
+    saves->arrow_left = salloc(sizeof(menu_button_t));
+    if (saves->arrow_left)
+        init_arrow(saves->arrow_left, scale, scale);
+    saves->arrow_right = salloc(sizeof(menu_button_t));
+    if (saves->arrow_right)
+        init_arrow(saves->arrow_right, -scale, scale);
+}
+static void init_button(menu_button_t *button, float factor_x,
+    float factor_y)
+{
+    sfSprite_setPosition(button->sprite, (sfVector2f){
+        factor_x, factor_y});
+    button->bounds = sfSprite_getGlobalBounds(button->sprite);
+}
+static void init_saves_buttons(sfml_t *sfml, saves_t *saves)
+{
+    float scale = get_scale_factor(sfml);
+    sfVector2u window_size = sfRenderWindow_getSize(sfml->window);
+    saves->save_button = create_button_with_scale("options/o_save",
+        4.75f * scale);
+    init_button(saves->save_button,
+        LEFT_MARGIN * sfml->window_size->scale_factor_x,
+        START_Y * sfml->window_size->scale_factor_y);
+    saves->load_button = create_button_with_scale("options/o_load",
+        4.75f * scale);
+    init_button(saves->load_button,
+        LEFT_MARGIN * sfml->window_size->scale_factor_x,
+/*
+** EPITECH PROJECT, 2024
+** B-CPE-100-LYN-1-1-cpoolday06-leonard.leroy
+** File description:
+** my.h
+*/
+#ifndef MY_H_
+    #define MY_H_
+void my_putchar(char c);
+int my_isneg(int nb);
+int my_put_nbr(int nb);
+void my_swap(int *a, int *b);
+int my_putstr(char const *str);
+int my_strlen(char const *str);
+int my_end_of_get_nbr(char const *str, int i, int nb_of_minus, int nb_of_plus);
+int my_getnbr(char const *str);
+float get_decimal_part(const char *str);
+int my_compute_power_rec(int nb, int power);
+int my_compute_square_root(int nb);
+int my_is_prime(int nb);
+int my_find_prime_sup(int nb);
+char *my_strcpy(char *dest, char const *src);
+char *my_strncpy(char *dest, char const *src, int n);
+char *my_revstr(char *str);
+int my_strcmp(char const *s1, char const *s2);
+int my_strncmp(char const *s1, char const *s2, int n);
+char *my_strupcase(char *str);
+char *my_strlowcase(char *str);
+char *my_strcapitalize(char *str);
+int my_str_isalpha(char const *str);
+int my_str_isnum(char const *str);
+int my_str_islower(char const *str);
+int my_str_isupper(char const *str);
+int my_str_isprintable(char const *str);
+int my_showstr(char const *str);
+int my_showmem(char const *str, int size);
+char *my_strcat(char *dest, char const *src);
+char *my_strncat(char *dest, char const *src, int nb);
+char *my_strdup(char const *src);
+char *concat_params(int argc, char **argv);
+int my_show_word_array(char *const *tab);
+char **my_str_to_word_array(char const *str);
+int my_isalnum(char cVerif);
+int count_nbr_words(char const *str);
+int count_nbr_alphanum_per_word(char const *str, int iPos);
+int mini_printf(const char *format_string, ...);
+#endif /* !MY_H_ */
+/*
+** EPITECH PROJECT, 2024
+** B-MUL-100-LYN-1-1-myradar-leonard.leroy
+** File description:
+** initialize_section.c
+*/
+#include "my_radar.h"
+// section_t **initialize_sections(int rows, int cols)
+// {
+//     section_t **sections = malloc(rows * sizeof(section_t *));
+//     for (int i = 0; i < rows; i++) {
+//         sections[i] = malloc(cols * sizeof(section_t));
+//         for (int j = 0; j < cols; j++) {
+//             sections[i][j].bounds =
+//                 (sfIntRect){j * SECTION_SIZE, i *
+//                     SECTION_SIZE, SECTION_SIZE,
+//                     SECTION_SIZE};
+//             sections[i][j].aircrafts = NULL;
+//             sections[i][j].num_aircrafts = 0;
+//         }
+//     }
+//     return (sections);
+// }
+// section_t **initialize_sections(int rows, int cols)
+// {
+//     section_t **sections = malloc(rows * sizeof(section_t *));
+//     if (!sections) {
+//         my_putstr("Memory allocation failed for sections.\n");
+//         exit(84);
+//     }
+//     for (int i = 0; i < rows; i++) {
+//         sections[i] = malloc(cols * sizeof(section_t));
+//         if (!sections[i]) {
+//             my_putstr("Memory allocation failed for sections.\n");
+//             exit(84);
+//         }
+//         for (int j = 0; j < cols; j++) {
+//             sections[i][j].bounds =
+//                 (sfIntRect){j * SECTION_SIZE, i * SECTION_SIZE,
+//                     SECTION_SIZE, SECTION_SIZE};
+//             sections[i][j].aircrafts = NULL;
+//             sections[i][j].num_aircrafts = 0;
+//         }
+//     }
+//     return (sections);
+// }
+// section_t **initialize_sections(int rows, int cols)
+// {
+//     section_t **sections = malloc(rows * sizeof(section_t *));
+//     if (!sections) {
+//         my_putstr("Memory allocation failed for sections.\n");
+//         exit(84);
+//     }
+//     for (int i = 0; i < rows; i++) {
+//         sections[i] = malloc(cols * sizeof(section_t));
+//         if (!sections[i]) {
+//             my_putstr("Memory allocation failed for sections.\n");
+//             exit(84);
+//         }
+//         for (int j = 0; j < cols; j++) {
+//             sections[i][j].bounds =
+//                 (sfIntRect){j * SECTION_SIZE, i
+//                      * SECTION_SIZE, SECTION_SIZE,
+//                     SECTION_SIZE};
+//             sections[i][j].aircrafts = NULL;
+//             sections[i][j].num_aircrafts = 0;
+//         }
+//     }
+//     return (sections);
+// }
+void init_section(section_t *section, int j, int i)
+{
+from __future__ import annotations
+import argparse
+from typing import Sequence
+from ecocode import __version__
+from ecocode.commands import baseline, benchmark, optimize, profile, profile_repo, trend
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="ecocode",
+        description="EcoCode CLI - energy-aware engineering toolkit",
+    )
+    # Cheap, dependency-free liveness probe used by the VS Code extension.
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"ecocode {__version__}",
+    )
+    subparsers = parser.add_subparsers(dest="command")
+    profile.register(subparsers)
+    profile_repo.register(subparsers)
+    baseline.register(subparsers)
+    benchmark.register(subparsers)
+    optimize.register(subparsers)
+    trend.register(subparsers)
+    return parser
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    handler = getattr(args, "handler", None)
+    if handler is None:
+        parser.print_help()
+        return 0
+    return int(handler(args))
+if __name__ == "__main__":
+    raise SystemExit(main())
+from __future__ import annotations
+import fnmatch
+import os
+from dataclasses import dataclass
+from pathlib import Path
+from ecocode.core.profiler import (
+    DEFAULT_RUNTIME_SAMPLING_INTERVAL_SECONDS,
+    CollectorType,
+    ProfileResult,
+    profile_script,
+)
+DEFAULT_SCRIPT_EXTENSIONS = {
+    ".py",
+    ".sh",
+    ".js",
+    ".ts",
+    ".jsx",
+    ".tsx",
+    ".rb",
+    ".go",
+    ".rs",
+    ".java",
+    ".cs",
+    ".c",
+    ".cpp",
+    ".cc",
+    ".cxx",
+    ".h",
+    ".hpp",
+    ".html",
+    ".htm",
+    ".css",
+    ".asm",
+    ".s",
+}
+SKIP_DIR_NAMES = {
+    ".git",
+    ".venv",
+    "venv",
+    "node_modules",
+    "dist",
+    "build",
+    "target",
+    "bin",
+    "obj",
+    "__pycache__",
+}
+@dataclass(slots=True)
+class RepoProfileResult:
+    root: str
+    total_files: int
+    total_cpu_seconds: float
+    total_memory_mb: float
+    total_energy_wh: float
+    average_sustainability_score: float
+    results: list[ProfileResult]
+    total_discovered: int = 0
+def _discover_all_targets(
+    root: Path,
+    extensions: set[str],
+    include_globs: list[str] | None = None,
+    exclude_globs: list[str] | None = None,
+) -> list[Path]:
+    include_patterns = include_globs or []
+    exclude_patterns = exclude_globs or []
+    candidates: list[Path] = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [name for name in dirnames if name not in SKIP_DIR_NAMES]
+        for filename in filenames:
+            path = Path(dirpath) / filename
+with Maze_Types;   use Maze_Types;
+with Maze_Gen;
+with Maze_Solver;
+with Maze_Display;
+with Maze_Input;   use Maze_Input;
+procedure Maze is
+   M       : Grid;
+   Trail   : Trail_Grid;
+   Player  : Position;
+   Finish  : Position;
+   Steps   : Natural;
+   Won     : Boolean;
+   procedure New_Game is
+   begin
+      Maze_Gen.Generate (M, Player, Finish);
+      Trail  := (others => (others => False));
+      Steps  := 0;
+      Won    := False;
+   end New_Game;
+   procedure Move_To (NR, NC : Integer) is
+   begin
+      if NR in 1 .. Maze_H and then NC in 1 .. Maze_W
+         and then M (NR, NC) = Passage
+      then
+         Trail (Player.Row, Player.Col) := True;
+         Player := (Row => NR, Col => NC);
+         Steps  := Steps + 1;
+         if Player.Row = Finish.Row and then Player.Col = Finish.Col then
+            Won := True;
+         end if;
+      end if;
+   end Move_To;
+   procedure Try_Move (DR, DC : Integer) is
+   begin
+      Move_To (Player.Row + DR, Player.Col + DC);
+   end Try_Move;
+   procedure Auto_Solve is
+      Path : constant Path_Result := Maze_Solver.Solve (M, Player, Finish);
+      K    : Key;
+   begin
+      for I in 2 .. Path.Steps loop
+         Trail (Player.Row, Player.Col) := True;
+         Player := Path.Nodes (I);
+         Steps  := Steps + 1;
+         Maze_Display.Draw (M, Trail, Player, Finish, Steps, False, True);
+         delay 0.07;
+         K := Read;
+         exit when K = Quit;
+      end loop;
+      if Player.Row = Finish.Row and then Player.Col = Finish.Col then
+         Won := True;
+      end if;
+   end Auto_Solve;
+begin
+   Maze_Display.Init;
+   Set_Raw;
+   New_Game;
+   loop
+      Maze_Display.Draw (M, Trail, Player, Finish, Steps, Won, False);
+      if Won then
+         declare
+            K : Key := None;
+         begin
+            loop
+               delay 0.05;
+               K := Read;
+               exit when K = Enter or else K = Restart or else K = Quit;
+            end loop;
+            exit when K = Quit;
+            New_Game;
+         end;

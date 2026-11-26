@@ -1,0 +1,818 @@
+{
+ "owner": "LeonardLeroy",
+ "fetchedAt": "2026-11-26T12:38:03.247Z",
+ "about": {
+  "repo": "LeonardLeroy",
+  "lines": [
+   "# Léonard Leroy",
+   "",
+   "3rd-year student at EPITECH Lyon, passionate about artificial intelligence. Deep experience with Unix systems and low-level development; I like taking programs apart and rebuilding their logic to make them faster.",
+   "",
+   "Lyon, France · EPITECH 2024–2029 · President of Manta coding club",
+   "",
+   "[GitHub](https://github.com/LeonardLeroy)",
+   "[LinkedIn](https://www.linkedin.com/in/leonardleroy1)",
+   "[Website](https://leonardleroy.me)",
+   "[CV](https://leonardleroy.me/docs/L%C3%A9onard_Leroy.pdf)"
+  ]
+ },
+ "projects": [
+  {
+   "repo": "zappy",
+   "url": "https://github.com/LeonardLeroy/Zappy",
+   "description": "Networked multiplayer strategy game where autonomous AI clients compete on a shared tile world.",
+   "tag": "Game · C++20",
+   "stars": 0,
+   "language": "C++",
+   "pushed": "2026-09-07",
+   "forks": 0,
+   "watchers": 0,
+   "issues": 0,
+   "license": null,
+   "created": "2026-09-07",
+   "branch": "main",
+   "commits": 4,
+   "files": 1074,
+   "counts": {},
+   "github": "https://github.com/LeonardLeroy/Zappy",
+   "stack": [
+    "C++",
+    "raylib",
+    "Python",
+    "ECS",
+    "Networking"
+   ],
+   "images": [],
+   "lines": [
+    "# Zappy",
+    "",
+    "",
+    "### Networked multiplayer strategy game where autonomous AI clients compete on a shared tile world.",
+    "",
+    "Three binaries talking over a custom text protocol: a C++20 server driving",
+    "the world simulation and every client, a C++20/raylib GUI rendering the",
+    "world in 2D and 3D with session recording and replay, and a fully autonomous",
+    "Python AI client.",
+    "",
+    "Built with C++ · raylib · Python · ECS · Networking",
+    "",
+    "[Visit](https://github.com/LeonardLeroy/Zappy)"
+   ]
+  },
+  {
+   "repo": "ecocode",
+   "url": "https://github.com/LeonardLeroy/EcoCode",
+   "description": "Profiles CPU, memory and estimated energy per run, and catches performance regressions against a baseline.",
+   "tag": "Tooling · Python",
+   "stars": 0,
+   "language": "Python",
+   "pushed": "2026-09-19",
+   "forks": 0,
+   "watchers": 0,
+   "issues": 0,
+   "license": "MIT",
+   "created": "2026-04-12",
+   "branch": "main",
+   "commits": 148,
+   "files": 74,
+   "counts": {},
+   "github": "https://github.com/LeonardLeroy/EcoCode",
+   "stack": [
+    "Python",
+    "TypeScript",
+    "VS Code",
+    "Profiling"
+   ],
+   "images": [
+    {
+     "file": "shots/ecocode-dashboard.webp",
+     "source": "shots/ecocode-dashboard.webp",
+     "alt": "EcoCode screenshot 1",
+     "xray": false
+    },
+    {
+     "file": "shots/ecocode-suggestions.webp",
+     "source": "shots/ecocode-suggestions.webp",
+     "alt": "EcoCode screenshot 2",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# EcoCode",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Profiles CPU, memory and estimated energy per run, and catches performance regressions against a baseline.",
+    "",
+    "A CLI (ecocode-cli on PyPI) and a VS Code extension (EcoCode Insights)",
+    "sharing the same engine: inline optimization suggestions, a workspace",
+    "dashboard, run-to-run stability metrics, and honest measured-vs-estimated",
+    "labels.",
+    "",
+    "Built with Python · TypeScript · VS Code · Profiling",
+    "",
+    "\u0001IMG1\u0001",
+    "",
+    "[Visit](https://github.com/LeonardLeroy/EcoCode)"
+   ]
+  },
+  {
+   "repo": "42sh",
+   "url": "https://github.com/LeonardLeroy/42sh",
+   "description": "Full-featured Unix shell in C, inspired by tcsh.",
+   "tag": "Shell · C",
+   "stars": 0,
+   "language": "C",
+   "pushed": "2026-04-07",
+   "forks": 0,
+   "watchers": 0,
+   "issues": 0,
+   "license": null,
+   "created": "2025-04-21",
+   "branch": "main",
+   "commits": 6,
+   "files": 171,
+   "counts": {},
+   "github": "https://github.com/LeonardLeroy/42sh",
+   "stack": [
+    "C",
+    "Parsing",
+    "Processes",
+    "Job control"
+   ],
+   "images": [],
+   "lines": [
+    "# 42sh",
+    "",
+    "",
+    "### Full-featured Unix shell in C, inspired by tcsh.",
+    "",
+    "Line editing and completion, job control, history, aliases, variables and a",
+    "tcsh-like command syntax. Advanced parsing, process handling and custom",
+    "built-ins.",
+    "",
+    "Built with C · Parsing · Processes · Job control",
+    "",
+    "[Visit](https://github.com/LeonardLeroy/42sh)"
+   ]
+  },
+  {
+   "repo": "wolf3d",
+   "url": "https://github.com/LeonardLeroy/Wolf3d",
+   "description": "DOOM-inspired raycasting FPS built from scratch in C with CSFML.",
+   "tag": "Engine · C",
+   "stars": 0,
+   "language": "C",
+   "pushed": "2026-04-07",
+   "forks": 0,
+   "watchers": 0,
+   "issues": 0,
+   "license": null,
+   "created": "2025-04-21",
+   "branch": "main",
+   "commits": 5,
+   "files": 264,
+   "counts": {},
+   "github": "https://github.com/LeonardLeroy/Wolf3d",
+   "stack": [
+    "C",
+    "CSFML",
+    "Raycasting",
+    "Procedural generation"
+   ],
+   "images": [
+    {
+     "file": "shots/wolf3d-title.webp",
+     "source": "shots/wolf3d-title.webp",
+     "alt": "Wolf3D screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Wolf3D",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### DOOM-inspired raycasting FPS built from scratch in C with CSFML.",
+    "",
+    "Custom raycasting renderer, procedural maze generation, textured walls,",
+    "floors and ceilings, animated sprites, weapons with SFX/VFX, mini-map, menus",
+    "and a JSON save/load system.",
+    "",
+    "Built with C · CSFML · Raycasting · Procedural generation",
+    "",
+    "[Visit](https://github.com/LeonardLeroy/Wolf3d)"
+   ]
+  },
+  {
+   "repo": "my-radar",
+   "url": "https://github.com/LeonardLeroy/My_Radar",
+   "description": "High-performance 2D air traffic simulator: 30,000+ simultaneous entities at 60 FPS.",
+   "tag": "Simulation · C",
+   "stars": 0,
+   "language": "C",
+   "pushed": "2026-04-07",
+   "forks": 0,
+   "watchers": 0,
+   "issues": 0,
+   "license": null,
+   "created": "2025-04-16",
+   "branch": "main",
+   "commits": 2,
+   "files": 76,
+   "counts": {},
+   "github": "https://github.com/LeonardLeroy/My_Radar",
+   "stack": [
+    "C",
+    "CSFML",
+    "Spatial partitioning"
+   ],
+   "images": [
+    {
+     "file": "shots/myradar-map.webp",
+     "source": "shots/myradar-map.webp",
+     "alt": "My_Radar screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# My_Radar",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### High-performance 2D air traffic simulator: 30,000+ simultaneous entities at 60 FPS.",
+    "",
+    "Reads a script describing aircraft and control towers and runs a real-time",
+    "simulation with overlays (hitboxes, control areas, grid, chronometer).",
+    "Collision detection optimized with spatial partitioning.",
+    "",
+    "Built with C · CSFML · Spatial partitioning",
+    "",
+    "[Visit](https://github.com/LeonardLeroy/My_Radar)"
+   ]
+  },
+  {
+   "repo": "i-dont-believe-you",
+   "url": "https://github.com/LeonardLeroy/i-dont-believe-you",
+   "description": "Your agent says the tests pass. Make it prove it.",
+   "tag": "AI agents · Markdown",
+   "stars": 0,
+   "language": "TypeScript",
+   "pushed": "2026-09-24",
+   "forks": 0,
+   "watchers": 0,
+   "issues": 0,
+   "license": "MIT",
+   "created": "2026-09-16",
+   "branch": "main",
+   "commits": 9,
+   "files": 124,
+   "counts": {},
+   "github": "https://github.com/LeonardLeroy/i-dont-believe-you",
+   "stack": [
+    "Shell",
+    "AI agents"
+   ],
+   "images": [
+    {
+     "file": "shots/idby-logo.webp",
+     "source": "shots/idby-logo.webp",
+     "alt": "i-dont-believe-you screenshot 1",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# i-dont-believe-you",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Your agent says the tests pass. Make it prove it.",
+    "",
+    "A single-file skill for coding agents: before claiming success, the agent",
+    "must run eight shell commands against the real diff and paste the output. No",
+    "dependencies, no API key, no model.",
+    "",
+    "Built with Shell · AI agents",
+    "",
+    "[Visit](https://github.com/LeonardLeroy/i-dont-believe-you)"
+   ]
+  },
+  {
+   "repo": "soundboardtty",
+   "url": "https://github.com/LeonardLeroy/SoundBoardTTY",
+   "description": "Terminal soundboard with an ncurses interface, MP3 and WAV support.",
+   "tag": "TUI · C",
+   "stars": 0,
+   "language": "C",
+   "pushed": "2025-04-21",
+   "forks": 0,
+   "watchers": 0,
+   "issues": 0,
+   "license": null,
+   "created": "2025-04-21",
+   "branch": "main",
+   "commits": 1,
+   "files": 44,
+   "counts": {},
+   "github": "https://github.com/LeonardLeroy/SoundBoardTTY",
+   "stack": [
+    "C",
+    "ncurses"
+   ],
+   "images": [],
+   "lines": [
+    "# SoundBoardTTY",
+    "",
+    "",
+    "### Terminal soundboard with an ncurses interface, MP3 and WAV support.",
+    "",
+    "Play sounds straight from the TTY through an intuitive ncurses interface.",
+    "",
+    "Built with C · ncurses",
+    "",
+    "[Visit](https://github.com/LeonardLeroy/SoundBoardTTY)"
+   ]
+  },
+  {
+   "repo": "fallout-terminal",
+   "url": "https://github.com/LeonardLeroy/Fallout-Terminal-Configuration",
+   "description": "Turns your terminal into a Fallout-inspired experience.",
+   "tag": "Config · Bash",
+   "stars": 0,
+   "language": "Shell",
+   "pushed": "2025-04-21",
+   "forks": 0,
+   "watchers": 0,
+   "issues": 0,
+   "license": null,
+   "created": "2025-03-14",
+   "branch": "main",
+   "commits": 34,
+   "files": 7,
+   "counts": {},
+   "github": "https://github.com/LeonardLeroy/Fallout-Terminal-Configuration",
+   "stack": [
+    "Bash",
+    "ANSI"
+   ],
+   "images": [
+    {
+     "file": "shots/fallout-prompt.webp",
+     "source": "shots/fallout-prompt.webp",
+     "alt": "Fallout Terminal screenshot 1",
+     "xray": false
+    },
+    {
+     "file": "shots/fallout-vaultboy.webp",
+     "source": "shots/fallout-vaultboy.webp",
+     "alt": "Fallout Terminal screenshot 2",
+     "xray": false
+    }
+   ],
+   "lines": [
+    "# Fallout Terminal",
+    "",
+    "\u0001IMG0\u0001",
+    "",
+    "### Turns your terminal into a Fallout-inspired experience.",
+    "",
+    "Custom prompt, Vault Boy ASCII art and Fallout-like colors, installed from a",
+    "single script into your .bashrc.",
+    "",
+    "Built with Bash · ANSI",
+    "",
+    "\u0001IMG1\u0001",
+    "",
+    "[Visit](https://github.com/LeonardLeroy/Fallout-Terminal-Configuration)"
+   ]
+  },
+  {
+   "repo": "labyrinth-ada",
+   "url": "https://github.com/LeonardLeroy/labyrinth-ada",
+   "description": "Maze generator and solver written in Ada.",
+   "tag": "Algorithms · Ada",
+   "stars": 0,
+   "language": "Ada",
+   "pushed": "2026-05-22",
+   "forks": 0,
+   "watchers": 0,
+   "issues": 0,
+   "license": null,
+   "created": "2026-05-22",
+   "branch": "main",
+   "commits": 1,
+   "files": 11,
+   "counts": {},
+   "github": "https://github.com/LeonardLeroy/labyrinth-ada",
+   "stack": [
+    "Ada"
+   ],
+   "images": [],
+   "lines": [
+    "# labyrinth-ada",
+    "",
+    "",
+    "### Maze generator and solver written in Ada.",
+    "",
+    "Generation, input parsing, solving and display split into clean Ada",
+    "packages.",
+    "",
+    "Built with Ada",
+    "",
+    "[Visit](https://github.com/LeonardLeroy/labyrinth-ada)"
+   ]
+  }
+ ],
+ "palettes": [
+  {
+   "name": "Blackmoney",
+   "description": "Warm paper on near-black",
+   "light": false,
+   "bg": "#0b0b0a",
+   "fg": "#ebe6db",
+   "accent": "#e7c58a",
+   "kinds": {
+    "keyword": "#7fd1a0",
+    "string": "#e6c37a",
+    "number": "#f0885b",
+    "function": "#8fd0ee",
+    "type": "#c9a0e8",
+    "comment": "#7a766a",
+    "text": "#ebe6db",
+    "ident": "#cbe0c9",
+    "member": "#8fd0ee",
+    "punct": "#86837d"
+   },
+   "cursorline": "#11110f",
+   "ansi": [
+    "#0b0b0a",
+    "#7fd1a0",
+    "#e6c37a",
+    "#f0885b",
+    "#8fd0ee",
+    "#c9a0e8",
+    "#e7c58a",
+    "#ebe6db",
+    "#7a766a",
+    "#7fd1a0",
+    "#e6c37a",
+    "#f0885b",
+    "#8fd0ee",
+    "#c9a0e8",
+    "#e7c58a",
+    "#ebe6db"
+   ],
+   "color1": "#7fd1a0"
+  },
+  {
+   "name": "Paper",
+   "description": "Light, ink on cream",
+   "light": true,
+   "bg": "#f6f2e9",
+   "fg": "#1d1c1a",
+   "accent": "#b4532a",
+   "kinds": {
+    "keyword": "#2f6f4f",
+    "string": "#8a5a1a",
+    "number": "#b4532a",
+    "function": "#2c5d8a",
+    "type": "#5a4a8a",
+    "comment": "#8c887c",
+    "text": "#1d1c1a",
+    "ident": "#22352a",
+    "member": "#2c5d8a",
+    "punct": "#7f7c77"
+   },
+   "cursorline": "#ece8e0",
+   "ansi": [
+    "#f6f2e9",
+    "#2f6f4f",
+    "#8a5a1a",
+    "#b4532a",
+    "#2c5d8a",
+    "#5a4a8a",
+    "#b4532a",
+    "#1d1c1a",
+    "#8c887c",
+    "#2f6f4f",
+    "#8a5a1a",
+    "#b4532a",
+    "#2c5d8a",
+    "#5a4a8a",
+    "#b4532a",
+    "#1d1c1a"
+   ],
+   "color1": "#2f6f4f"
+  },
+  {
+   "name": "Sora",
+   "description": "Cool steel and teal",
+   "light": false,
+   "bg": "#0b1015",
+   "fg": "#d9e4ee",
+   "accent": "#4cc9f0",
+   "kinds": {
+    "keyword": "#4cc9f0",
+    "string": "#a9d6e5",
+    "number": "#ffa94d",
+    "function": "#9fb4ff",
+    "type": "#6ee7b7",
+    "comment": "#56687a",
+    "text": "#d9e4ee",
+    "ident": "#afdcef",
+    "member": "#9fb4ff",
+    "punct": "#7c858c"
+   },
+   "cursorline": "#111820",
+   "ansi": [
+    "#0b1015",
+    "#4cc9f0",
+    "#a9d6e5",
+    "#ffa94d",
+    "#9fb4ff",
+    "#6ee7b7",
+    "#4cc9f0",
+    "#d9e4ee",
+    "#56687a",
+    "#4cc9f0",
+    "#a9d6e5",
+    "#ffa94d",
+    "#9fb4ff",
+    "#6ee7b7",
+    "#4cc9f0",
+    "#d9e4ee"
+   ],
+   "color1": "#4cc9f0"
+  },
+  {
+   "name": "Circuit",
+   "description": "Board green, phosphor on black",
+   "light": false,
+   "bg": "#07110c",
+   "fg": "#d3f0dd",
+   "accent": "#3ddc84",
+   "kinds": {
+    "keyword": "#3ddc84",
+    "string": "#ffd166",
+    "number": "#ff8f70",
+    "function": "#59c3f0",
+    "type": "#c792ea",
+    "comment": "#4d6b5a",
+    "text": "#d3f0dd",
+    "ident": "#a6eac2",
+    "member": "#59c3f0",
+    "punct": "#778c7f"
+   },
+   "cursorline": "#0b1a12",
+   "ansi": [
+    "#07110c",
+    "#3ddc84",
+    "#ffd166",
+    "#ff8f70",
+    "#59c3f0",
+    "#c792ea",
+    "#3ddc84",
+    "#d3f0dd",
+    "#4d6b5a",
+    "#3ddc84",
+    "#ffd166",
+    "#ff8f70",
+    "#59c3f0",
+    "#c792ea",
+    "#3ddc84",
+    "#d3f0dd"
+   ],
+   "color1": "#3ddc84"
+  },
+  {
+   "name": "Amber",
+   "description": "Warm amber on ink",
+   "light": false,
+   "bg": "#0e0c08",
+   "fg": "#f1e6cc",
+   "accent": "#f7931a",
+   "kinds": {
+    "keyword": "#f7931a",
+    "string": "#e8d9a0",
+    "number": "#ff7a59",
+    "function": "#ffcf6b",
+    "type": "#9ad1d4",
+    "comment": "#7a6a4a",
+    "text": "#f1e6cc",
+    "ident": "#f3cd97",
+    "member": "#ffcf6b",
+    "punct": "#8b8474"
+   },
+   "cursorline": "#15120c",
+   "ansi": [
+    "#0e0c08",
+    "#f7931a",
+    "#e8d9a0",
+    "#ff7a59",
+    "#ffcf6b",
+    "#9ad1d4",
+    "#f7931a",
+    "#f1e6cc",
+    "#7a6a4a",
+    "#f7931a",
+    "#e8d9a0",
+    "#ff7a59",
+    "#ffcf6b",
+    "#9ad1d4",
+    "#f7931a",
+    "#f1e6cc"
+   ],
+   "color1": "#f7931a"
+  },
+  {
+   "name": "Indigo",
+   "description": "Violet on deep indigo",
+   "light": false,
+   "bg": "#0d0b14",
+   "fg": "#e2dcf2",
+   "accent": "#a97bff",
+   "kinds": {
+    "keyword": "#a97bff",
+    "string": "#c7b8f0",
+    "number": "#ff9ecb",
+    "function": "#8fb2ff",
+    "type": "#7ad9d0",
+    "comment": "#665f80",
+    "text": "#e2dcf2",
+    "ident": "#d1bff6",
+    "member": "#8fb2ff",
+    "punct": "#827e8e"
+   },
+   "cursorline": "#14111e",
+   "ansi": [
+    "#0d0b14",
+    "#a97bff",
+    "#c7b8f0",
+    "#ff9ecb",
+    "#8fb2ff",
+    "#7ad9d0",
+    "#a97bff",
+    "#e2dcf2",
+    "#665f80",
+    "#a97bff",
+    "#c7b8f0",
+    "#ff9ecb",
+    "#8fb2ff",
+    "#7ad9d0",
+    "#a97bff",
+    "#e2dcf2"
+   ],
+   "color1": "#a97bff"
+  },
+  {
+   "name": "Crimson",
+   "description": "Warm terracotta and charcoal",
+   "light": false,
+   "bg": "#140a0a",
+   "fg": "#f4e3d0",
+   "accent": "#ff8f1f",
+   "kinds": {
+    "keyword": "#ff8f1f",
+    "string": "#e8c39e",
+    "number": "#ffd27a",
+    "function": "#7fd1c8",
+    "type": "#e08a96",
+    "comment": "#7a5a52",
+    "text": "#f4e3d0",
+    "ident": "#f7ca9b",
+    "member": "#7fd1c8",
+    "punct": "#8f8177"
+   },
+   "cursorline": "#1e0f0f",
+   "ansi": [
+    "#140a0a",
+    "#ff8f1f",
+    "#e8c39e",
+    "#ffd27a",
+    "#7fd1c8",
+    "#e08a96",
+    "#ff8f1f",
+    "#f4e3d0",
+    "#7a5a52",
+    "#ff8f1f",
+    "#e8c39e",
+    "#ffd27a",
+    "#7fd1c8",
+    "#e08a96",
+    "#ff8f1f",
+    "#f4e3d0"
+   ],
+   "color1": "#ff8f1f"
+  },
+  {
+   "name": "Slate",
+   "description": "Neutral graphite",
+   "light": false,
+   "bg": "#111214",
+   "fg": "#d6d8dc",
+   "accent": "#9aa5b1",
+   "kinds": {
+    "keyword": "#9ab0c4",
+    "string": "#b9c4b0",
+    "number": "#d3a37a",
+    "function": "#c4b8d6",
+    "type": "#a3c4c0",
+    "comment": "#666b73",
+    "text": "#d6d8dc",
+    "ident": "#c4ccd5",
+    "member": "#c4b8d6",
+    "punct": "#7d7f82"
+   },
+   "cursorline": "#1a1b1e",
+   "ansi": [
+    "#111214",
+    "#9ab0c4",
+    "#b9c4b0",
+    "#d3a37a",
+    "#c4b8d6",
+    "#a3c4c0",
+    "#9aa5b1",
+    "#d6d8dc",
+    "#666b73",
+    "#9ab0c4",
+    "#b9c4b0",
+    "#d3a37a",
+    "#c4b8d6",
+    "#a3c4c0",
+    "#9aa5b1",
+    "#d6d8dc"
+   ],
+   "color1": "#9ab0c4"
+  }
+ ],
+ "themeStats": {},
+ "themeThumbs": {
+  "blackmoney": "assets/themes/blackmoney.svg",
+  "paper": "assets/themes/paper.svg",
+  "sora": "assets/themes/sora.svg",
+  "circuit": "assets/themes/circuit.svg",
+  "amber": "assets/themes/amber.svg",
+  "indigo": "assets/themes/indigo.svg",
+  "crimson": "assets/themes/crimson.svg",
+  "slate": "assets/themes/slate.svg"
+ },
+ "work": [
+  {
+   "when": "04/2026 – present",
+   "title": "President",
+   "org": "Manta (ex-Cobra)",
+   "where": "EPITECH Lyon · Coding club",
+   "desc": "Running day-long workshops where middle and high school students build a mini-project to discover programming."
+  },
+  {
+   "when": "07/2025 – 12/2025",
+   "title": "Software Engineering Intern",
+   "org": "EDF · DIGIT",
+   "where": "Lyon",
+   "desc": "Five-month internship building C#/.NET tools for real business needs: automation, BitLocker encryption, docking-station drivers, Wi-Fi captive portals and Windows default apps."
+  },
+  {
+   "when": "01/2025 – 04/2026",
+   "title": "Member",
+   "org": "Cobra coding club",
+   "where": "EPITECH Lyon",
+   "desc": "Helping run programming discovery workshops for students."
+  },
+  {
+   "when": "09/2020 – 06/2023",
+   "title": "Student",
+   "org": "Magic Makers",
+   "where": "Lyon",
+   "desc": "Data Scientist track: neural networks in Python, image, music and text generation and recognition, Unity 3D, web development."
+  }
+ ],
+ "talks": [],
+ "links": [
+  {
+   "label": "Email",
+   "url": "mailto:leonard.leroy@epitech.eu"
+  },
+  {
+   "label": "GitHub",
+   "url": "https://github.com/LeonardLeroy"
+  },
+  {
+   "label": "LinkedIn",
+   "url": "https://www.linkedin.com/in/leonardleroy1"
+  },
+  {
+   "label": "Website",
+   "url": "https://leonardleroy.me"
+  },
+  {
+   "label": "CV",
+   "url": "https://leonardleroy.me/docs/L%C3%A9onard_Leroy.pdf"
+  }
+ ],
+ "more": [
+  "i-dont-believe-you",
+  "soundboardtty",
+  "fallout-terminal",
+  "labyrinth-ada"
+ ]
+}
