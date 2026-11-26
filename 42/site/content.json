@@ -1,6 +1,6 @@
 {
  "owner": "LeonardLeroy",
- "fetchedAt": "2026-11-26T12:38:03.247Z",
+ "fetchedAt": "2026-11-26T13:04:05.157Z",
  "about": {
   "repo": "LeonardLeroy",
   "lines": [
@@ -57,63 +57,6 @@
     "Built with C++ · raylib · Python · ECS · Networking",
     "",
     "[Visit](https://github.com/LeonardLeroy/Zappy)"
-   ]
-  },
-  {
-   "repo": "ecocode",
-   "url": "https://github.com/LeonardLeroy/EcoCode",
-   "description": "Profiles CPU, memory and estimated energy per run, and catches performance regressions against a baseline.",
-   "tag": "Tooling · Python",
-   "stars": 0,
-   "language": "Python",
-   "pushed": "2026-09-19",
-   "forks": 0,
-   "watchers": 0,
-   "issues": 0,
-   "license": "MIT",
-   "created": "2026-04-12",
-   "branch": "main",
-   "commits": 148,
-   "files": 74,
-   "counts": {},
-   "github": "https://github.com/LeonardLeroy/EcoCode",
-   "stack": [
-    "Python",
-    "TypeScript",
-    "VS Code",
-    "Profiling"
-   ],
-   "images": [
-    {
-     "file": "shots/ecocode-dashboard.webp",
-     "source": "shots/ecocode-dashboard.webp",
-     "alt": "EcoCode screenshot 1",
-     "xray": false
-    },
-    {
-     "file": "shots/ecocode-suggestions.webp",
-     "source": "shots/ecocode-suggestions.webp",
-     "alt": "EcoCode screenshot 2",
-     "xray": false
-    }
-   ],
-   "lines": [
-    "# EcoCode",
-    "",
-    "\u0001IMG0\u0001",
-    "",
-    "### Profiles CPU, memory and estimated energy per run, and catches performance regressions against a baseline.",
-    "",
-    "A CLI (ecocode-cli on PyPI) and a VS Code extension (EcoCode Insights)",
-    "sharing the same engine: inline optimization suggestions, a workspace",
-    "dashboard, run-to-run stability metrics, and honest measured-vs-estimated",
-    "labels.",
-    "",
-    "Built with Python · TypeScript · VS Code · Profiling",
-    "",
-    "\u0001IMG1\u0001",
-    "",
-    "[Visit](https://github.com/LeonardLeroy/EcoCode)"
    ]
   },
   {
@@ -249,177 +192,6 @@
     "Built with C · CSFML · Spatial partitioning",
     "",
     "[Visit](https://github.com/LeonardLeroy/My_Radar)"
-   ]
-  },
-  {
-   "repo": "i-dont-believe-you",
-   "url": "https://github.com/LeonardLeroy/i-dont-believe-you",
-   "description": "Your agent says the tests pass. Make it prove it.",
-   "tag": "AI agents · Markdown",
-   "stars": 0,
-   "language": "TypeScript",
-   "pushed": "2026-09-24",
-   "forks": 0,
-   "watchers": 0,
-   "issues": 0,
-   "license": "MIT",
-   "created": "2026-09-16",
-   "branch": "main",
-   "commits": 9,
-   "files": 124,
-   "counts": {},
-   "github": "https://github.com/LeonardLeroy/i-dont-believe-you",
-   "stack": [
-    "Shell",
-    "AI agents"
-   ],
-   "images": [
-    {
-     "file": "shots/idby-logo.webp",
-     "source": "shots/idby-logo.webp",
-     "alt": "i-dont-believe-you screenshot 1",
-     "xray": false
-    }
-   ],
-   "lines": [
-    "# i-dont-believe-you",
-    "",
-    "\u0001IMG0\u0001",
-    "",
-    "### Your agent says the tests pass. Make it prove it.",
-    "",
-    "A single-file skill for coding agents: before claiming success, the agent",
-    "must run eight shell commands against the real diff and paste the output. No",
-    "dependencies, no API key, no model.",
-    "",
-    "Built with Shell · AI agents",
-    "",
-    "[Visit](https://github.com/LeonardLeroy/i-dont-believe-you)"
-   ]
-  },
-  {
-   "repo": "soundboardtty",
-   "url": "https://github.com/LeonardLeroy/SoundBoardTTY",
-   "description": "Terminal soundboard with an ncurses interface, MP3 and WAV support.",
-   "tag": "TUI · C",
-   "stars": 0,
-   "language": "C",
-   "pushed": "2025-04-21",
-   "forks": 0,
-   "watchers": 0,
-   "issues": 0,
-   "license": null,
-   "created": "2025-04-21",
-   "branch": "main",
-   "commits": 1,
-   "files": 44,
-   "counts": {},
-   "github": "https://github.com/LeonardLeroy/SoundBoardTTY",
-   "stack": [
-    "C",
-    "ncurses"
-   ],
-   "images": [],
-   "lines": [
-    "# SoundBoardTTY",
-    "",
-    "",
-    "### Terminal soundboard with an ncurses interface, MP3 and WAV support.",
-    "",
-    "Play sounds straight from the TTY through an intuitive ncurses interface.",
-    "",
-    "Built with C · ncurses",
-    "",
-    "[Visit](https://github.com/LeonardLeroy/SoundBoardTTY)"
-   ]
-  },
-  {
-   "repo": "fallout-terminal",
-   "url": "https://github.com/LeonardLeroy/Fallout-Terminal-Configuration",
-   "description": "Turns your terminal into a Fallout-inspired experience.",
-   "tag": "Config · Bash",
-   "stars": 0,
-   "language": "Shell",
-   "pushed": "2025-04-21",
-   "forks": 0,
-   "watchers": 0,
-   "issues": 0,
-   "license": null,
-   "created": "2025-03-14",
-   "branch": "main",
-   "commits": 34,
-   "files": 7,
-   "counts": {},
-   "github": "https://github.com/LeonardLeroy/Fallout-Terminal-Configuration",
-   "stack": [
-    "Bash",
-    "ANSI"
-   ],
-   "images": [
-    {
-     "file": "shots/fallout-prompt.webp",
-     "source": "shots/fallout-prompt.webp",
-     "alt": "Fallout Terminal screenshot 1",
-     "xray": false
-    },
-    {
-     "file": "shots/fallout-vaultboy.webp",
-     "source": "shots/fallout-vaultboy.webp",
-     "alt": "Fallout Terminal screenshot 2",
-     "xray": false
-    }
-   ],
-   "lines": [
-    "# Fallout Terminal",
-    "",
-    "\u0001IMG0\u0001",
-    "",
-    "### Turns your terminal into a Fallout-inspired experience.",
-    "",
-    "Custom prompt, Vault Boy ASCII art and Fallout-like colors, installed from a",
-    "single script into your .bashrc.",
-    "",
-    "Built with Bash · ANSI",
-    "",
-    "\u0001IMG1\u0001",
-    "",
-    "[Visit](https://github.com/LeonardLeroy/Fallout-Terminal-Configuration)"
-   ]
-  },
-  {
-   "repo": "labyrinth-ada",
-   "url": "https://github.com/LeonardLeroy/labyrinth-ada",
-   "description": "Maze generator and solver written in Ada.",
-   "tag": "Algorithms · Ada",
-   "stars": 0,
-   "language": "Ada",
-   "pushed": "2026-05-22",
-   "forks": 0,
-   "watchers": 0,
-   "issues": 0,
-   "license": null,
-   "created": "2026-05-22",
-   "branch": "main",
-   "commits": 1,
-   "files": 11,
-   "counts": {},
-   "github": "https://github.com/LeonardLeroy/labyrinth-ada",
-   "stack": [
-    "Ada"
-   ],
-   "images": [],
-   "lines": [
-    "# labyrinth-ada",
-    "",
-    "",
-    "### Maze generator and solver written in Ada.",
-    "",
-    "Generation, input parsing, solving and display split into clean Ada",
-    "packages.",
-    "",
-    "Built with Ada",
-    "",
-    "[Visit](https://github.com/LeonardLeroy/labyrinth-ada)"
    ]
   }
  ],
@@ -770,20 +542,6 @@
    "org": "EDF · DIGIT",
    "where": "Lyon",
    "desc": "Five-month internship building C#/.NET tools for real business needs: automation, BitLocker encryption, docking-station drivers, Wi-Fi captive portals and Windows default apps."
-  },
-  {
-   "when": "01/2025 – 04/2026",
-   "title": "Member",
-   "org": "Cobra coding club",
-   "where": "EPITECH Lyon",
-   "desc": "Helping run programming discovery workshops for students."
-  },
-  {
-   "when": "09/2020 – 06/2023",
-   "title": "Student",
-   "org": "Magic Makers",
-   "where": "Lyon",
-   "desc": "Data Scientist track: neural networks in Python, image, music and text generation and recognition, Unity 3D, web development."
   }
  ],
  "talks": [],
@@ -809,10 +567,5 @@
    "url": "https://leonardleroy.me/docs/L%C3%A9onard_Leroy.pdf"
   }
  ],
- "more": [
-  "i-dont-believe-you",
-  "soundboardtty",
-  "fallout-terminal",
-  "labyrinth-ada"
- ]
+ "more": []
 }
